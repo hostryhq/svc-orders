@@ -102,7 +102,7 @@ func migrate(ctx context.Context, c cfg) error {
 	if err != nil {
 		return err
 	}
-	defer st.Close()
+	defer func() { _ = st.Close() }()
 	return postgres.Migrate(ctx, st.DB())
 }
 
@@ -120,7 +120,7 @@ func (k keyLoader) Load(ctx context.Context) (auth.KeyDoc, error) {
 		if err != nil {
 			return auth.KeyDoc{}, err
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		if b, err = io.ReadAll(io.LimitReader(resp.Body, 1<<20)); err != nil {
 			return auth.KeyDoc{}, err
 		}
@@ -139,7 +139,7 @@ func serve(ctx context.Context, c cfg, log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
-	defer st.Close()
+	defer func() { _ = st.Close() }()
 	if c.Migrate {
 		if err := postgres.Migrate(ctx, st.DB()); err != nil {
 			return err

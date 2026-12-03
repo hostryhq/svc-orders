@@ -277,7 +277,7 @@ func piiWrites(op *Op) map[repository.RowKey]map[string]repository.PIIWrite {
 			}
 			for name, c := range fields {
 				f := ent.Fields[name]
-				if f == nil || !f.PII || c == "" || !(insert || set && f.Policy != gosync.PolicyImmutable) {
+				if f == nil || !f.PII || c == "" || (!insert && (!set || f.Policy == gosync.PolicyImmutable)) {
 					continue
 				}
 				k := repository.RowKey{Entity: entity, ID: id}
