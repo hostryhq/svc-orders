@@ -1,4 +1,4 @@
-# Copied by cmd/gen from api-specs 14c76fdb9ac1a5e70d451a9ea466e6dbb6630292 entities/restaurant/outlet_settings.yaml; DO NOT EDIT.
+# Copied by cmd/gen from api-specs 7e0e15aeee909067a00ba63b8e86475a48136d06 entities/restaurant/outlet_settings.yaml; DO NOT EDIT.
 entity: outlet_settings
 entity_v: 1
 owner: catalog
@@ -16,7 +16,7 @@ fields:
     required: true
     policy: lww
     minimum: 0
-    description: Grace window for cancels while the kitchen status is new (default 120).
+    description: Grace window in seconds for cancels while the kitchen status is new (default 120). Permission order.line.cancel.grace (intent order.line.cancel.grace) cancels a kitchen-new line within this window and never on a presented check; later, or once the kitchen has started, it is order.line.cancel with a reason and approval.
   kot_stale_after_seconds:
     type: int
     required: true

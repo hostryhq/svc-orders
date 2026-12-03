@@ -1,7 +1,6 @@
 package service
 
 import (
-	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -366,15 +365,6 @@ func page[T any](items []T, key func(T) string, cursor string, limit int) (out [
 		return append([]T{}, items[start:]...), "", nil
 	}
 	return append([]T{}, items[start:end]...), encodeCursor(key(items[end-1])), nil
-}
-
-// canon is canonical JSON for digests: sorted keys, no whitespace, integers only.
-func canon(v any) string {
-	var b bytes.Buffer
-	enc := json.NewEncoder(&b)
-	enc.SetEscapeHTML(false)
-	_ = enc.Encode(v)
-	return string(bytes.TrimSpace(b.Bytes()))
 }
 
 func itoa(n int) string { return strconv.Itoa(n) }

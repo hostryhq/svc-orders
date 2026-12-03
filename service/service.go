@@ -84,7 +84,7 @@ func invalid(code, detail string) error { return apperr.New(apperr.Validation, c
 func detID(parts ...string) string {
 	h := sha256.New()
 	for _, p := range parts {
-		fmt.Fprintf(h, "%d:%s|", len(p), p)
+		_, _ = fmt.Fprintf(h, "%d:%s|", len(p), p)
 	}
 	b := h.Sum(nil)
 	b[6] = 0x70 | (b[6] & 0x0f)

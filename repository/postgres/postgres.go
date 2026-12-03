@@ -90,7 +90,7 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 	if err != nil {
 		return err
 	}
-	defer conn.Close()
+	defer func() { _ = conn.Close() }()
 	if _, err := conn.ExecContext(ctx, `SELECT pg_advisory_lock(7102101)`); err != nil {
 		return err
 	}
@@ -211,7 +211,7 @@ func (t *tx) OpMetas(refs []string) (map[string]repository.OpMeta, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	for rows.Next() {
 		var ref string
 		var m repository.OpMeta
@@ -241,7 +241,7 @@ func (t *tx) PIIWrites(entity, id string) (map[string][]repository.PIIWrite, err
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	out := map[string][]repository.PIIWrite{}
 	for rows.Next() {
 		var f string
@@ -355,7 +355,7 @@ func (t *tx) Rows(q repository.RowQuery) ([]repository.Row, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []repository.Row
 	for rows.Next() {
 		r, err := scanRow(rows)
@@ -431,7 +431,7 @@ func (t *tx) Exceptions(q repository.ExceptionQuery) ([]repository.Exception, er
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []repository.Exception
 	for rows.Next() {
 		x, err := scanExc(rows)
