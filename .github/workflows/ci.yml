@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   go:
-    uses: hostryhq/.github/.github/workflows/go-ci.yml@edbe09dac82d129b2fdffa01a2ec53460cb28cf1 # .github PR #5 head, 2026-12-03
+    uses: hostryhq/.github/.github/workflows/go-ci.yml@1dbdfa1ffbe2100c4515e259c2dbaecaf0894a75 # .github PR #5 head, 2026-12-03
     # This repo imports private hostryhq modules (go-common, go-auth) and api-specs.
     secrets:
       private-modules-token: ${{ secrets.GO_PRIVATE_MODULES_TOKEN }}
@@ -65,7 +65,7 @@ jobs:
           grep -q -e '--- PASS: TestContractAgainstPostgres' "$RUNNER_TEMP/it.log" || { echo "the Postgres contract suite did not run" >&2; exit 1; }
 
   gitleaks:
-    uses: hostryhq/.github/.github/workflows/gitleaks.yml@edbe09dac82d129b2fdffa01a2ec53460cb28cf1 # .github PR #5 head, 2026-12-03
+    uses: hostryhq/.github/.github/workflows/gitleaks.yml@1dbdfa1ffbe2100c4515e259c2dbaecaf0894a75 # .github PR #5 head, 2026-12-03
 
   # Single status check for the ruleset: "ci / required".
   required:
